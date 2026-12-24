@@ -42,20 +42,28 @@ engineConfig.showPrices = config.showPrices; // from the app's own config
 
 ## Using it from another repo
 
-This is **not published to npm** — it's installed straight from this GitHub
-repo, which is why it's public (no build-time auth needed). In a consumer's
-`package.json`:
+This is **not published to npm**, and this repo is **private**, so the two
+consumers don't install it over the network at all right now — they use a
+sibling-checkout `file:` dependency:
 
 ```json
 "dependencies": {
-  "kmch-screening-engine": "github:Panoppar/kmch-screening-engine#main"
+  "kmch-screening-engine": "file:../kmch-screening-engine"
 }
 ```
 
-`npm install` runs this package's `prepare` script (`tsc -b`) automatically,
-so the consumer always gets a built `dist/` matching the exact commit it
-pinned — pin a commit SHA instead of `#main` once this stabilizes, so a
-push here can't silently change another repo's scoring.
+This only works when all three repos are checked out as siblings on the
+same machine (exactly what the Docker builds and local dev assume — see
+each consumer's Dockerfile/docker-compose.yml for how the sibling folder is
+passed into the build). It is a deliberate stand-in, not the end state:
+once this needs to build somewhere that doesn't have the engine repo
+checked out next to it (a real CI runner, a teammate's machine without all
+three repos), switch to a real package feed — either make this repo
+public and depend on `github:Panoppar/kmch-screening-engine#<tag>`, or
+publish it to GitHub Packages/a private npm registry and have `npm install`
+authenticate normally. Either way, pin a tag/commit, not a moving branch,
+once this stabilizes — a push here should never silently change another
+repo's scoring.
 
 ### Imports
 
