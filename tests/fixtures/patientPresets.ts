@@ -1,5 +1,5 @@
-import { createDefaultFormData } from '../utils/defaultFormData';
-import type { Pathway, ScreeningFormData, TargetedModule } from '../types/screening';
+import { createDefaultFormData } from '../../src/utils/defaultFormData';
+import type { Pathway, ScreeningFormData, TargetedModule } from '../../src/types/screening';
 
 export interface PatientPreset {
   id: string;

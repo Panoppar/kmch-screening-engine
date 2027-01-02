@@ -101,6 +101,16 @@ npm test     # 36 reference cases must stay green
 npm run build
 ```
 
+## Branches: main is production, dev is for development
+
+- `main` is deployment-ready: the published build (`dist/`, never committed)
+  holds only the engine, rules and types. Sample patients used by the tests
+  live in `tests/fixtures/`, outside the build. CI runs the tests and the
+  build, and fails if dev-only code reaches `main` or its build.
+- `dev` is `main` plus development-only material (see `dev/README.md` there).
+- Work goes to `main` (feature branch → pull request); `main` is merged into
+  `dev`, never the other way.
+
 <!-- kmch-stack-repos:start -->
 ## Related repositories
 

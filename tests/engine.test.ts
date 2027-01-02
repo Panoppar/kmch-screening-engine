@@ -2,7 +2,7 @@
 // language must give the same rule_version results for these fixtures; a Node
 // backend can run this file as is (`npm test`).
 import { describe, expect, it } from 'vitest';
-import { PATIENT_PRESETS } from '../src/dev/fixtures';
+import { PATIENT_PRESETS } from './fixtures/patientPresets';
 import { BOOKABLE_PACKAGE_IDS, RULE_VERSION, scoreScreening, toCamel, toSnake } from '../src/engine';
 
 describe('screening engine', () => {
