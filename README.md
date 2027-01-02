@@ -118,7 +118,7 @@ Part of the KMCH stack; see the [stack overview](https://github.com/Panoppar/kmc
 
 | Repo | What |
 |---|---|
-| [KMCH-Screening-PoC](https://github.com/Panoppar/KMCH-Screening-PoC) | Patient screening app (LINE LIFF) and satisfaction survey |
+| [kmch-screening-frontend](https://github.com/Panoppar/kmch-screening-frontend) | Patient screening app (LINE LIFF) and satisfaction survey |
 | [kmch-screening-backend](https://github.com/Panoppar/kmch-screening-backend) | Screening API |
 | [kmch-screening-db](https://github.com/Panoppar/kmch-screening-db) | Screening database migrations (golang-migrate) |
 | [kmch-screening-engine](https://github.com/Panoppar/kmch-screening-engine) (this repo) | Shared scoring engine and types for the app and the API |
