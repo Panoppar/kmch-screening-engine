@@ -46,28 +46,23 @@ engineConfig.showPrices = config.showPrices; // from the app's own config
 
 ## Using it from another repo
 
-This is **not published to npm**, and this repo is **private**, so the two
-consumers don't install it over the network at all right now — they use a
-sibling-checkout `file:` dependency:
+It isn't published to npm. The two consumers install a **tagged version**
+straight from GitHub (this repo is public):
 
 ```json
 "dependencies": {
-  "kmch-screening-engine": "file:../kmch-screening-engine"
+  "kmch-screening-engine": "github:Panoppar/kmch-screening-engine#v0.1.0"
 }
 ```
 
-This only works when all three repos are checked out as siblings on the
-same machine (exactly what the Docker builds and local dev assume — see
-each consumer's Dockerfile/docker-compose.yml for how the sibling folder is
-passed into the build). It is a deliberate stand-in, not the end state:
-once this needs to build somewhere that doesn't have the engine repo
-checked out next to it (a real CI runner, a teammate's machine without all
-three repos), switch to a real package feed — either make this repo
-public and depend on `github:Panoppar/kmch-screening-engine#<tag>`, or
-publish it to GitHub Packages/a private npm registry and have `npm install`
-authenticate normally. Either way, pin a tag/commit, not a moving branch,
-once this stabilizes — a push here should never silently change another
-repo's scoring.
+npm clones the tag, installs the build tools and runs `prepare`
+(`npm run build`), so the package contains `dist/` only. Docker builds and CI
+need nothing else checked out. Always pin a tag, never a branch: a push here
+must never silently change another repo's scoring.
+
+To try an unreleased engine change in the backend or frontend locally,
+`npm install ../kmch-screening-engine` there, and don't commit the
+`package.json`/lockfile change; release a tag instead.
 
 ### Imports
 
@@ -85,13 +80,20 @@ import { buildPatientSummary } from 'kmch-screening-engine/utils/patientSummary'
 
 ## Versioning
 
-No real release process yet — this is a PoC. Before this goes near real
-patient data:
-1. Tag releases (`v0.1.0`, …) and have consumers pin a tag or commit SHA,
-   not a moving branch.
-2. Treat `tests/engine.test.ts`'s snapshots as the compatibility contract:
-   a PR that changes them is a rules change, reviewed as one, in both
-   consumers' context — not a refactor.
+Releases are git tags `vMAJOR.MINOR.PATCH` on `main`, matching `version` in
+`package.json` (CI fails a tag that doesn't match). The changes are listed
+in `CHANGELOG.md`.
+
+- **PATCH**: fixes that don't change any score, risk level or package.
+- **MINOR**: new fields or exports; existing results unchanged.
+- **MAJOR**: anything that changes a result for the same answers. The
+  snapshots in `tests/engine.test.ts` are the contract: a change to them is a
+  rules change, reviewed as one with both consumers.
+
+To release: bump `version` in `package.json`, add a `CHANGELOG.md` entry,
+merge to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`. Then bump
+the `#vX.Y.Z` in kmch-screening-backend and kmch-screening-frontend (Dependabot
+opens those pull requests) and release them together.
 
 ## Developing
 
